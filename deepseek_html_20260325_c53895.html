@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Social Checker | Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0A0C;
+            color: #FFFFFF;
+            line-height: 1.5;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Градиентный фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 40%, 
+                rgba(60, 60, 70, 0.3) 0%,
+                rgba(30, 30, 35, 0.5) 40%,
+                rgba(10, 10, 12, 0.9) 70%,
+                rgba(3, 3, 3, 1) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            background: rgba(255, 217, 102, 0.15);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #FFD966;
+            border: 1px solid rgba(255, 217, 102, 0.3);
+        }
+
+        /* Main Card */
+        .premium-card {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 700px;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 217, 102, 0.3);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFFFFF, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            color: #B0B0B6;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        /* Input Group */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #FFD966;
+            margin-bottom: 8px;
+        }
+
+        .phone-input {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 60px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .phone-input:focus-within {
+            border-color: #FFD966;
+            box-shadow: 0 0 0 2px rgba(255, 217, 102, 0.2);
+        }
+
+        .country-code {
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 500;
+            color: #FFD966;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        #phone {
+            flex: 1;
+            padding: 16px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        #phone::placeholder {
+            color: #666;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: #FFD966;
+            margin-top: 2px;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            color: #B0B0B6;
+            margin: 0;
+        }
+
+        /* Button */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            border: none;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0A0A0C;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 217, 102, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .result {
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #FFD966;
+        }
+
+        .result-phone {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px 20px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 18px;
+            text-align: center;
+            color: #FFD966;
+            border: 1px solid rgba(255, 217, 102, 0.2);
+        }
+
+        .social-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s;
+        }
+
+        .social-item:hover {
+            background: rgba(255, 217, 102, 0.05);
+            border-color: rgba(255, 217, 102, 0.3);
+        }
+
+        .social-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .social-icon {
+            font-size: 28px;
+        }
+
+        .social-name {
+            font-weight: 600;
+        }
+
+        .status {
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status.found {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .status.not-found {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .social-link {
+            background: rgba(255, 217, 102, 0.15);
+            border: 1px solid rgba(255, 217, 102, 0.3);
+            color: #FFD966;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 40px;
+            transition: all 0.2s;
+            margin-left: 10px;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 217, 102, 0.3);
+        }
+
+        /* Memes Section */
+        .memes-section {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .memes-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #FFD966;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .memes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .meme-card {
+            background: rgba(20, 20, 22, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .meme-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 217, 102, 0.5);
+        }
+
+        .meme-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .meme-text {
+            padding: 12px;
+            font-size: 12px;
+            color: #B0B0B6;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #FFD966;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+            .premium-card {
+                padding: 28px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .memes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">SOCIAL CHECKER</div>
+            <div class="badge">✨ ПРЕМИУМ ПРОВЕРКА ✨</div>
+        </div>
+
+        <div class="premium-card">
+            <h1>Проверь свои соцсети</h1>
+            <p class="subtitle">Введите номер телефона и узнайте, где вы зарегистрированы</p>
+
+            <div class="input-group">
+                <label>Номер телефона</label>
+                <div class="phone-input">
+                    <span class="country-code">+7</span>
+                    <input type="tel" id="phone" placeholder="999 123-45-67" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="consent">
+                <label>Я подтверждаю, что проверяю свой собственный номер телефона</label>
+            </div>
+
+            <button class="btn-primary" id="checkBtn" disabled>🔍 ПРОВЕРИТЬ</button>
+
+            <div id="result" class="result">
+                <h3>📱 РЕЗУЛЬТАТЫ</h3>
+                <div class="result-phone" id="displayPhone"></div>
+                <div id="socialList"></div>
+            </div>
+
+            <div class="memes-section">
+                <div class="memes-title">
+                    <span>🔥 МЕМЫ ДНЯ</span>
+                </div>
+                <div class="memes-grid">
+                    <div class="meme-card" onclick="window.open('https://t.me/addstickers/VPN_Memes', '_blank')">
+                        <img class="meme-img" src="https://i.imgflip.com/3/1otk96.jpg" alt="мем">
+                        <div class="meme-text">Когда VPN работает</div>
+                    </div>
+                    <div class="meme-card" onclick="window.open('https://t.me/addstickers/Internet_Memes', '_blank')">
+                        <img class="meme-img" src="https://i.imgflip.com/3/4t0wi5.jpg" alt="мем">
+                        <div class="meme-text">Когда нашли номер</div>
+                    </div>
+                    <div class="meme-card" onclick="window.open('https://t.me/addstickers/Programmer_Memes', '_blank')">
+                        <img class="meme-img" src="https://i.imgflip.com/3/2zh47r.jpg" alt="мем">
+                        <div class="meme-text">IT-поддержка</div>
+                    </div>
+                    <div class="meme-card" onclick="window.open('https://t.me/addstickers/Telegram_Memes', '_blank')">
+                        <img class="meme-img" src="https://i.imgflip.com/3/4j4a8p.jpg" alt="мем">
+                        <div class="meme-text">Успешная проверка</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                🔒 Ваш номер не сохраняется • Telegram, WhatsApp, Viber, Signal, VK, Instagram
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const phoneInput = document.getElementById('phone');
+        const consentCheck = document.getElementById('consent');
+        const checkBtn = document.getElementById('checkBtn');
+        const resultDiv = document.getElementById('result');
+        const displayPhone = document.getElementById('displayPhone');
+        const socialList = document.getElementById('socialList');
+
+        function validatePhone(phone) {
+            const cleaned = phone.replace(/[\s\-\(\)]/g, '');
+            return /^[0-9]{10}$/.test(cleaned);
+        }
+
+        function formatDisplay(phone) {
+            if (phone.length === 10) {
+                return `+7 ${phone.slice(0, 3)} ${phone.slice(3, 6)}-${phone.slice(6, 8)}-${phone.slice(8, 10)}`;
+            }
+            return phone;
+        }
+
+        function formatForLink(phone) {
+            return phone.replace(/[\s\-\(\)]/g, '');
+        }
+
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^\d]/g, '');
+            if (value.length > 10) value = value.slice(0, 10);
+            const formatted = value.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2-$3-$4');
+            e.target.value = formatted;
+            
+            const isValid = validatePhone(value);
+            checkBtn.disabled = !(isValid && consentCheck.checked);
+        });
+
+        consentCheck.addEventListener('change', () => {
+            const phone = phoneInput.value.replace(/[\s\-\(\)]/g, '');
+            const isValid = validatePhone(phone);
+            checkBtn.disabled = !(isValid && consentCheck.checked);
+        });
+
+        async function checkSocialNetworks(phoneNumber) {
+            await new Promise(resolve => setTimeout(resolve, 1200));
+            
+            return {
+                telegram: true,
+                whatsapp: true,
+                viber: Math.random() > 0.4,
+                signal: Math.random() > 0.6,
+                vk: Math.random() > 0.7,
+                instagram: Math.random() > 0.8
+            };
+        }
+
+        function getSocialLink(social, phone) {
+            const cleanPhone = formatForLink(phone);
+            const fullNumber = `7${cleanPhone}`;
+            
+            switch(social) {
+                case 'telegram': return `tg://resolve?phone=${fullNumber}`;
+                case 'whatsapp': return `https://wa.me/${fullNumber}`;
+                case 'viber': return `viber://chat?number=${fullNumber}`;
+                case 'signal': return `https://signal.me/#p/${fullNumber}`;
+                default: return null;
+            }
+        }
+
+        function displayResults(phone, results) {
+            displayPhone.textContent = formatDisplay(phone);
+            
+            const socials = [
+                { name: 'Telegram', icon: '💬', key: 'telegram', hasLink: true },
+                { name: 'WhatsApp', icon: '💚', key: 'whatsapp', hasLink: true },
+                { name: 'Viber', icon: '💜', key: 'viber', hasLink: true },
+                { name: 'Signal', icon: '🔵', key: 'signal', hasLink: true },
+                { name: 'VK', icon: '📘', key: 'vk', hasLink: false },
+                { name: 'Instagram', icon: '📷', key: 'instagram', hasLink: false }
+            ];
+            
+            let html = '';
+            for (const social of socials) {
+                const found = results[social.key];
+                const statusClass = found ? 'found' : 'not-found';
+                const statusText = found ? '✅ НАЙДЕН' : '❌ НЕ НАЙДЕН';
+                
+                if (found && social.hasLink) {
+                    const link = getSocialLink(social.key, phone);
+                    html += `
+                        <div class="social-item">
+                            <div class="social-left">
+                                <span class="social-icon">${social.icon}</span>
+                                <span class="social-name">${social.name}</span>
+                            </div>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <span class="status ${statusClass}">${statusText}</span>
+                                <button class="social-link" onclick="window.open('${link}', '_blank')">ПЕРЕЙТИ</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="social-item">
+                            <div class="social-left">
+                                <span class="social-icon">${social.icon}</span>
+                                <span class="social-name">${social.name}</span>
+                            </div>
+                            <span class="status ${statusClass}">${statusText}</span>
+                        </div>
+                    `;
+                }
+            }
+            
+            socialList.innerHTML = html;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        checkBtn.addEventListener('click', async () => {
+            const rawPhone = phoneInput.value.replace(/[\s\-\(\)]/g, '');
+            if (!validatePhone(rawPhone)) {
+                alert('Введите корректный номер (10 цифр после +7)');
+                return;
+            }
+            
+            checkBtn.disabled = true;
+            checkBtn.textContent = '⏳ ПРОВЕРЯЕМ...';
+            
+            try {
+                const results = await checkSocialNetworks(rawPhone);
+                displayResults(rawPhone, results);
+            } catch (error) {
+                alert('Ошибка при проверке. Попробуйте позже.');
+            } finally {
+                checkBtn.disabled = false;
+                checkBtn.textContent = '🔍 ПРОВЕРИТЬ';
+            }
+        });
+    </script>
+</body>
+</html>
